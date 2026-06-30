@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğa ve Tefekkür Elçileri - Şenlik Portalı</title>
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --secondary-color: #2e7d32;
+            --accent-color: #ef6c00;
+            --bg-color: #f4f7f5;
+            --card-bg: #ffffff;
+            --text-color: #212121;
+            --text-light: #555555;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1.1.rem;
+            line-height: 1.6;
+            padding-bottom: 100px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #114013, #2e7d32);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(27, 94, 32, 0.15);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(27, 94, 32, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* Alt Navigasyon Barı */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+            z-index: 1000;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #757575;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 25%;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            font-size: 1.7rem;
+            margin-bottom: 4px;
+        }
+
+        .app-view {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .app-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Seçenek Butonları */
+        .quiz-option {
+            display: block;
+            background: #f8f9fa;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+            width: 100%;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: var(--text-color);
+        }
+
+        .quiz-option:hover {
+            background: #e8f5e9;
+            border-color: var(--secondary-color);
+            transform: translateX(4px);
+        }
+
+        /* Akordeon Takvim Tasarımı */
+        .month-card {
+            border-left: 6px solid var(--primary-color);
+            transition: all 0.2s ease;
+        }
+        
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .month-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .scripture-box {
+            background-color: #fff8e1;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 1.05rem;
+            border-radius: 0 12px 12px 0;
+            color: #5d4037;
+        }
+
+        /* Rozet Alanı Tasarımı */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .badge-item {
+            background: #f5f5f5;
+            padding: 15px 10px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            opacity: 0.35;
+            border: 1px dashed #bdbdbd;
+            font-weight: 600;
+        }
+
+        .badge-item.unlocked {
+            opacity: 1;
+            background: #e8f5e9;
+            border: 1px solid var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.15);
+            color: var(--primary-color);
+        }
+
+        .badge-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* Berat Görünümü */
+        #certificate-view {
+            display: none;
+            text-align: center;
+            border: 6px double var(--primary-color);
+            padding: 30px 20px;
+            margin-top: 25px;
+            background: #fffdf6;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Yunus Emre İmam Hatip Ortaokulu</h1>
+        <p>Bahar Şenliği Misafir Öğrenci Portalı (3. ve 4. Sınıf)</p>
+    </header>
+
+    <div class="container">
+
+        <div id="view-test" class="app-view active">
+            <div class="card">
+                <h2>Şenlik Ölçme ve Değerlendirme</h2>
+                <p style="font-size: 1.05rem; color: var(--text-light); margin-bottom: 20px;">
+                    Sevgili Çocuklar! Şenliğe başlamadan önce <strong>Ön Testi</strong>, istasyonlardaki eğlenceli etkinlikler bittikten sonra ise <strong>Son Testi</strong> çözerek kendinizi test edin!
+                </p>
+                
+                <div id="test-selector-buttons" class="grid-2">
+                    <button class="btn" onclick="startGlobalQuiz('pre')">📝 Ön Testi Başlat (Şenlik Başı)</button>
+                    <button class="btn btn-outline" id="btn-post-test" onclick="startGlobalQuiz('post')">🎓 Son Testi Başlat (Şenlik Sonu)</button>
+                </div>
+
+                <div id="global-quiz-area" style="display: none; border-top: 1px solid #eee; padding-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 1rem; color: var(--text-light); font-weight: 600;">
+                        <span id="quiz-title-label">Ön Test</span>
+                        <span id="quiz-progress-text">Soru: 1/10</span>
+                    </div>
+                    <div class="progress-bar"><div id="quiz-progress-bar" class="progress-fill"></div></div>
+                    <h3 id="global-question-text" style="margin-top: 15px; font-size: 1.3rem; color: var(--primary-color);">Soru İçeriği</h3>
+                    <div id="global-options-area"></div>
+                </div>
+
+                <div id="global-quiz-result" style="display: none; text-align: center; padding: 20px; background: #e8f5e9; border-radius: 12px; margin-top: 15px;">
+                    <h3 style="color: var(--primary-color); font-size: 1.4rem;" id="global-result-title">Test Tamamlandı!</h3>
+                    <p id="global-result-score" style="font-size: 1.6rem; font-weight: bold; margin: 12px 0; color: var(--primary-color);"></p>
+                    <p id="global-result-desc" style="font-size: 1.1rem; color: #333; line-height: 1.5;"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-timeline" class="app-view">
+            <h2 style="margin-left: 5px;">Şenlik İstasyonları Rehberi</h2>
+            <p style="font-size: 1.05rem; color: var(--text-light); margin-bottom: 20px; margin-left: 5px;">
+                Ağabeylerinizin ve ablalarınızın yıl boyunca yaptığı etkinlikleri buradan inceleyin ve istasyonlardaki 5 soruluk eğlenceli testleri tamamlayın!
+            </p>
+            <div id="timeline-container"></div>
+        </div>
+
+        <div id="view-ai" class="app-view">
+            <div class="card">
+                <h2>🤖 Yapay Zekâ Tefekkür Tarayıcısı</h2>
+                <p style="font-size: 1.05rem; color: var(--text-light); margin-bottom: 20px;">
+                    Şenlik alanında gördüğünüz nesneleri veya sistemleri seçip yapay zekâ motoruna göndererek doğadaki ilahi sanatı ve ölçüyü keşfedin.
+                </p>
+                
+                <select id="ai-object" style="width: 100%; padding: 14px; border-radius: 12px; margin-bottom: 20px; font-size: 1.1rem; border: 1px solid #ccc; background-color: #fff; font-weight: bold; color: var(--primary-color);">
+                    <option value="tohum">Ata Tohumları (Mengen İstasyonu)</option>
+                    <option value="kompost">Organik Gübre Alanı (Kompost İstasyonu)</option>
+                    <option value="yagmur">Yağmur Suyu Toplama Deposu</option>
+                    <option value="akbaba">Dörtdivan Akbabaları Fotoğraf Alanı</option>
+                    <option value="kus_cenneti">Yeniçağa Göçmen Kuşlar Standı</option>
+                    <option value="muze">Dörtdivan'ın Şahları Doğa Müzesi Odası</option>
+                </select>
+
+                <button class="btn" onclick="runAISimulation()">📷 Nesneyi AI ile Tara ve Eşleştir</button>
+
+                <div id="ai-output" style="display: none; margin-top: 20px; padding: 20px; border: 1px solid var(--secondary-color); background: #e8f5e9; border-radius: 12px;">
+                    <h4 style="color: var(--primary-color); font-size: 1.2rem; margin-bottom: 5px;">🤖 Yapay Zekâ Analiz Raporu:</h4>
+                    <p id="ai-output-text" style="font-weight: bold; font-size: 1.1rem; margin: 8px 0; color: #111;"></p>
+                    <div id="ai-output-scripture" class="scripture-box"></div>
+                    <p style="font-size: 1rem; color: var(--primary-color); font-weight: 700; text-align: right;">+25 Şenlik Puanı</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-profile" class="app-view">
+            <div class="card">
+                <h2>Şenlik Başarı ve Berat Paneli</h2>
+                <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 20px; border-radius: 14px; text-align: center; margin-bottom: 20px;">
+                    <span style="font-weight: 700; font-size: 1.15rem; color: var(--primary-color);">Toplam Doğa Puanın</span>
+                    <span id="total-points-display" style="font-size: 2.6rem; font-weight: 900; color: var(--primary-color); display: block; margin-top: 5px;">0</span>
+                </div>
+
+                <h3 style="margin-top: 25px;">Kazandığın Minik Elçi Rozetleri</h3>
+                <div class="badge-grid">
+                    <div class="badge-item" id="badge-1"><span class="badge-icon">🌱</span>Tohum Elçisi</div>
+                    <div class="badge-item" id="badge-2"><span class="badge-icon">🪱</span>Kompost Ustası</div>
+                    <div class="badge-item" id="badge-3"><span class="badge-icon">🦅</span>Kuş Koruyucu</div>
+                    <div class="badge-item" id="badge-4"><span class="badge-icon">🌧️</span>Su Elçisi</div>
+                    <div class="badge-item" id="badge-5"><span class="badge-icon">🏛️</span>Müze Kaşifi</div>
+                    <div class="badge-item" id="badge-6"><span class="badge-icon">🏆</span>Doğa Elçisi</div>
+                </div>
+
+                <div id="certificate-view">
+                    <h3 style="color: var(--primary-color); letter-spacing: 1px; font-size: 1.4rem; margin-bottom: 15px;">MİNİK DOĞA VE TEFEKKÜR ELÇİSİ BERATI</h3>
+                    <p style="font-size: 1.1rem; margin: 15px 0; line-height: 1.6; color: #333; text-align: center;">
+                        Bahar Şenliği kapsamındaki ekolojik istasyonları başarıyla tamamlayarak, doğadaki eşsiz güzellikleri 
+                        ayet ve hadisler ışığında tefekkür eden ve çevre bilinci testinde üstün başarı gösteren sevgili misafirimize takdim edilmiştir.
+                    </p>
+                    <p style="font-size: 1rem; font-weight: bold; margin-top: 25px; color: var(--primary-color); text-align: center;">Yunus Emre İmam Hatip Ortaokulu Müdürlüğü</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="navigate('view-test', this)"><span class="nav-icon">📝</span>Testler</button>
+        <button class="nav-item" onclick="navigate('view-timeline', this)"><span class="nav-icon">📅</span>İstasyonlar</button>
+        <button class="nav-item" onclick="navigate('view-ai', this)"><span class="nav-icon">🤖</span>AI Tarayıcı</button>
+        <button class="nav-item" onclick="navigate('view-profile', this)"><span class="nav-icon">🏆</span>Beratım</button>
+    </nav>
+
+    <script>
+        // --- İLKOKUL SEVİYESİNE ÖZEL YENİLENMİŞ ÖN VE SON TEST SORULARI ---
+        const quizDatabase = {
+            pre: [
+                { q: "Doğayı ve çevremizi korumak en başta kimlerin görevidir?", a: ["Sadece temizlik görevlilerinin", "Sadece öğretmenlerin", "Dünyadaki tüm insanların ve hepimizin", "Hiç kimsenin"], c: 2 },
+                { q: "Ağaçlar, bitkiler ve çiçekler büyümek için en çok neye ihtiyaç duyarlar?", a: ["Toprak, su ve güneş ışığına", "Süslü saksılara ve boyalara", "Sadece rüzgara", "Meyve sularına"], c: 0 },
+                { q: "Meyve ve sebze kabukları, kuruyan yapraklar çöpe mi atılmalıdır yoksa toprağa faydalı mıdır?", a: ["Doğrudan çöpe atılıp yakılmalıdır", "Toprak için çok faydalı bir doğal gübreye dönüşebilir", "Zararlı atıklardır", "Plastik kutulara konmalıdır"], c: 1 },
+                { q: "Kuşlar kışın soğuktan korunmak ve yumurtalarını güvenle büyütmek için nereye ihtiyaç duyar?", a: ["Evlerimizin içine", "Güvenli ve sıcak kuş yuvalarına", "Ağaçların en altına", "Fabrika çatılarına"], c: 1 },
+                { q: "Bulutlardan yağarak barajlarımızı ve göllerimizi dolduran su damlalarını korumak için ne yapmalıyız?", a: ["Suları boşa akıtmamalı ve tasarruf etmeliyiz", "Daha çok su harcamalıyız", "Yağmurları engellemeliyiz", "Suları deterjanla temizlemeliyiz"], c: 0 },
+                { q: "Gökyüzündeki en büyük ısı ve ışık kaynağımız olan, dünyamızı canlandıran varlık hangisidir?", a: ["Ay", "Güneş", "Kutup Yıldızı", "Yapay Işıklar"], c: 1 },
+                { q: "Kendi yiyeceğini üreten bitkilerin toprağın altında kalan ve besinleri emen bölümü hangisidir?", a: ["Yaprakları", "Çiçekleri", "Kökleri", "Dalları"], c: 2 },
+                { q: "Bitkilerin ve dev ağaçların doğup büyümesini sağlayan o minik yaşam özüne ne ad verilir?", a: ["Tohum", "Yaprak", "Taş", "Kaktüs"], c: 0 },
+                { q: "Göçmen kuşlar mevsimler değiştiğinde neden uzak ülkelere doğru uçarlar?", a: ["Oyun oynamak için", "Yiyecek bulmak ve daha sıcak yerlerde yaşamak için", "Yoruldukları için", "Yarış yapmak için"], c: 1 },
+                { q: "Doğadaki canlıların (arılar, kuşlar, ağaçlar) hepsinin bir görevi var mıdır?", a: ["Hayır, bazı canlılar tamamen gereksizdir", "Evet, doğadaki her canlı harika bir denge ve ölçü içinde yaratılmıştır", "Sadece evcil hayvanların görevi vardır", "Bitkilerin hiçbir görevi yoktur"], c: 1 }
+            ],
+            post: [
+                { q: "Bugün şenlikte öğrendiğimiz, meyve ve sebze kabuklarını harika bir toprağa dönüştüren sistemin adı nedir?", a: ["Geri Dönüşüm Kutusu", "Kompost Sistemi", "Malçlama", "Teleskop Gözlemi"], c: 1 },
+                { q: "Mengen istasyonunda incelediğimiz, dedelerimizden kalan doğal ve sağlıklı tohumlara ne ad verilir?", a: ["Yapay Tohum", "Ata Tohumu", "Çiçek Tozu", "Sera Tohumu"], c: 1 },
+                { q: "Ağaçlara asılan kuş yuvalarının, Peygamber Efendimizin hangi güzel öğüdüyle (sadaka) ilgili olduğunu öğrendik?", a: ["Doğaya ve canlılara merhamet edip hizmet etmek de bir sadakadır", "Sadece para vermek sadakadır", "Kuşları yakalamak sevaptır", "Yuvaları boyamak yasaktır"], c: 0 },
+                { q: "Bahçedeki bitki köklerinin üşümesini engellemek ve suyun uçup gitmesini önlemek için toprağın üstünü örtmeye ne denir?", a: ["Sulama", "Malçlama", "Hasat", "Tefekkür"], c: 1 },
+                { q: "Teleskop standında gökyüzünü incelerken evrenin kusursuz işleyişini görmek için hangi gök cismini gözlemledik?", a: ["Mars'ı", "Güneş'i", "Bulutları", "Uçakları"], c: 1 },
+                { q: "Yeniçağa standında dürbünle izlediğimiz, gökyüzünde kanat çırparak göç eden özel canlılar hangileridir?", a: ["Karasinekler", "Göçmen Kuşlar", "Yarasalar", "Papağanlar"], c: 1 },
+                { q: "Doğa Müzesi odasında maketini gördüğümüz, Dörtdivan bölgemizde koruma altında yaşayan dev kuş türü hangisidir?", a: ["Penguen", "Endemik Akbaba Türleri", "Kelaynak", "Kartal"], c: 1 },
+                { q: "Çatılardan akan temiz yağmur sularını borularla büyük varillerde biriktirip bahçeyi sulamaya ne ad verilir?", a: ["Su İsrafı", "Yağmur Suyu Hasadı", "Kompostlama", "Baraj Yapımı"], c: 1 },
+                { q: "Bugün ağabeylerimizden öğrendiğimiz 'Tefekkür' kelimesi ne anlama gelmektedir?", a: ["Doğayı hızlıca kirletmek", "Doğadaki güzellikleri görüp Allah'ın yaratma sanatını derinden düşünmek", "Sadece kitap okumak", "Bahçede koşup oynamak"], c: 1 },
+                { q: "Okulumuzun bahçesinde bitkilerin dikildiği, toprağın kolayca işlendiği yerden yüksek ahşap alanlara ne denir?", a: ["Beton Bahçe", "Yükseltilmiş Sebze Yatağı", "Çiçek Saksısı", "Çim Saha"], c: 1 }
+            ],
+            m1: [
+                { q: "Eylül ayında ata tohumlarını incelemek için nereye gidilmiştir?", a: ["Gerede Ormanları", "Mengen Tohum Ambarı", "Yeniçağa", "Dörtdivan Meydanı"], c: 1 },
+                { q: "Tohumun içindeki yaşam mucizesini açıklayan ayet hangisidir?", a: ["En'âm 95", "Kaf 7", "Mülk 19", "Lokman 10"], c: 0 },
+                { q: "En'âm Suresi 95. ayete göre tohumu ve çekirdeği chatalatan kimdir?", a: ["Doğa", "İnsan", "Allah", "Toprak"], c: 2 },
+                { q: "Eylül ayı ekolojik faaliyetinin ana teması nedir?", a: ["Kompost", "Tohum", "Hasat", "Boyama"], c: 1 },
+                { q: "Ata tohumları sene sonunda nerede misafir öğrencilere tanıtılmıştır?", a: ["İlçe Meydanında", "Bahar Şenliğinde", "Tohum Ambarında", "Ekoloji Laboratuvarında"], c: 1 }
+            ],
+            m2: [
+                { q: "Ekim ayında permakültür alanında hangi sistem kurulmamıştır?", a: ["Soğuk Kompost", "Bokashi Kompostu", "Kimyasal Gübre Tankı", "Solucan Kompostu"], c: 2 },
+                { q: "Atıkların berekete dönüşme yolculuğunda düşünen topluluklar için deliller sunan ayet hangisidir?", a: ["Nahl 69", "Araf 54", "En'âm 95", "Rahmân 7"], c: 0 },
+                { q: "Kompost sistemlerinin temel felsefi amacı nedir?", a: ["Atıkları yakmak", "Atıkları berekete ve verimli toprağa dönüştürmek", "Plastikleri eritmek", "Gaz depolamak"], c: 1 },
+                { q: "Ekim ayı etkinlik videoları hangi dijital platform formatında yaygınlaştırılmıştır?", a: ["Blog Yazısı", "YouTube Shorts / Video", "Podcast", "Radyo Yayını"], c: 1 },
+                { q: "Nahl 69 ayetinde hangi canlının farklı renk ve çeşitteki şifalı üretiminden bahsedilir?", a: ["Kuşlar", "Solucanlar", "Arılar / Karınlarından çıkan şerbet", "Balıklar"], c: 2 }
+            ],
+            m3: [
+                { q: "Kasım ayında evrenin işleyişini incelemek için ne kullanılmıştır?", a: ["Dürbün", "Mikroskop", "Teleskop", "Kamera"], c: 2 },
+                { q: "Günü, ayı ve yıldızların ilahi emre boyun eğmiş olduğunu bildiren kasım ayı ayeti hangisidir?", a: ["Araf 54", "Mülk 19", "Lokman 10", "Kaf 7"], c: 0 },
+                { q: "Kasım ayındaki gözlem faaliyeti hangi gök cismi üzerine yoğunlaşmıştır?", a: ["Mars", "Güneş Gözlemi", "Andromeda", "Kutup Yıldızı"], c: 1 },
+                { q: "Araf 54 ayetine göre yaratma ve yönetme (halk ve emir) kime aittir?", a: ["İnsana", "Doğa Güçlerine", "Yalnız Allah'a", "Gök Cisimlerine"], c: 2 },
+                { q: "Kasım ayı teleskop gözlem etkinliği haziran ayında kimler için tekrarlanmıştır?", a: ["Veliler", "Misafir Öğrenciler", "Öğretmenler", "Belediye Personeli"], c: 1 }
+            ],
+            m4: [
+                { q: "Aralık ayında boyanan kuş yuvaları hangi kurumdan temin edilmiştir?", a: ["Dörtdivan Kaymakamlığı", "Dörtdivan Orman İşletme Müdürlüğü", "Bolu Belediyesi", "Gençlik Merkezi"], c: 1 },
+                { q: "Aralık ayında doğaya hizmeti sadaka olarak nitelendiren kaynak hangisidir?", a: ["Buhârî, Edeb 27 Hadis-i Şerifi", "Müslim, Müsâkât 10", "Diyanet Meali", "Maarif Modeli Metni"], c: 0 },
+                { q: "Kuş yuvaları asma etkinliğiyle öğrencilere kazandırılmak istenen temel değer hangisidir?", a: ["Tutumlu olmak", "Canlıların yaşam hakkına saygı ve merhamet", "Liderlik", "Dijital Üretim"], c: 1 },
+                { q: "Hadis-i şerife göre bir Müslümanın diktiği ağaçtan kuşların yemesi ne yerine geçer?", a: ["Ticaret", "Sadaka", "Vazife", "Vergi"], c: 1 },
+                { q: "Kuş yuvaları hangi boyama tarzıyla ağaçlara yerleştirilmiştir?", a: ["Sadece Yeşil", "Rengarenk boyanarak", "Kamuflaj renkleri", "Boyanmadan"], c: 1 }
+            ],
+            m5: [
+                { q: "Ocak ayında bitki köklerini sert kış şartlarından korumak için yapılan işlem hangisidir?", a: ["Kompost", "Malçlama", "Teleskop Gözlemi", "Budama"], c: 1 },
+                { q: "Gökten indirilen suyla faydalı bitkilerin yetiştiğini belirten Ocak ayı ayeti hangisidir?", a: ["Lokman 10", "En'âm 99", "Kaf 7", "Nahl 69"], c: 0 },
+                { q: "Ocak ayında su israfını önlemek ve ekolojik döngüyü korumak için ne yapılmıştır?", a: ["Kuyu Açılması", "Yağmur Suyu Hasadı Depolama Sistemi", "Baraj Yapımı", "Şebeke Suyu Filtresi"], c: 1 },
+                { q: "Lokman Suresi 10. ayete göre sarsılmamamız için yere sağlam yerleştirilen unsurlar nelerdir?", a: ["Ağaçlar", "Dağlar", "Nehirler", "Bulutlar"], c: 1 },
+                { q: "Ocak ayında kurulan bu sürdürülebilirlik sistemleri okula hangi ödülü kazandırmıştır?", a: ["Yılın En Temiz Okulu", "SAÇEP ve Yaşayan Okul Bahçeleri İl Birinciliği", "TÜBİTAK Teşvik", "E-Twinning Avrupa Ödülü"], c: 1 }
+            ],
+            m6: [
+                { q: "Şubat ayında göçmen kuşları gözlemlemek amacıyla nereye gezi düzenlenmiştir?", a: ["Abant Gölü", "Gölcük", "Yeniçağa Kuş Cenneti", "Mengen Ormanları"], c: 2 },
+                { q: "Gökyüzünde kanatlarını aça kapaya uçan kuşları havada tutanın Rahmân olduğunu belirten ayet hangisidir?", a: ["Mülk 19", "Rahmân 7", "Araf 54", "En'âm 95"], c: 0 },
+                { q: "Şubat ayındaki saha gezisinde kuşları yakından incelemek için ne kullanılmıştır?", a: ["Teleskop", "Büyüteç", "Dürbün", "Aksiyon Kamerası"], c: 2 },
+                { q: "Bolu/Dörtdivan'ın sert kış şartları tehdidi Şubat ayında nasıl avantaja çevrilmiştir?", a: ["Faaliyetlere ara verilerek", "Yeniçağa Kuş Cenneti gözlem gezisi planlanarak", "Sadece sınıfta ders işleyerek", "Çevrimiçi toplantı yapılarak"], c: 1 },
+                { q: "Mülk Suresi 19. ayet bağlamında hangi alanın yaratılışı ve dengesi incelenmiştir?", a: ["Yeraltı suları", "Gökyüzü ve kuşların uçuş mekanizması", "Toprak katmanları", "Bitki kökleri"], c: 1 }
+            ],
+            m7: [
+                { q: "Mart ayında tohum ve fidan dikimleri okul bahçesinde nereye yapılmıştır?", a: ["Beton Zeminlere", "Yükseltilmiş Sebze Yataklarına", "Okul Çatısına", "Saksılara"], c: 1 },
+                { q: "Yeryüzünde sarsılmaz dağlar ve her türden güzel bitkiler yetiştirildiğini bildiren ayet hangisidir?", a: ["Kaf 7", "En'âm 99", "Lokman 10", "Nahl 69"], c: 0 },
+                { q: "Mart ayında okul bahçesinin renklendirilmesi için spesifik olarak ne dikilmiştir?", a: ["Ata Tohumu Çeltik", "Çeşitli Çiçekler", "Kavak Ağaçları", "Çim"], c: 1 },
+                { q: "Gökten su indirilip her çeşit bitkinin ve üst üste binmiş tanelerin bitirildiğini anlatan diğer ayet hangisidir?", a: ["En'âm 99", "Araf 54", "Mülk 19", "Rahmân 8"], c: 0 },
+                { q: "Mart ayında edinilen bahçecilik tecrübeleri Haziran ayında kimlerle uygulamalı tekrarlanmıştır?", a: ["İlçe Tarım Müdürlüğü", "Gelen Misafir İlkokul Öğrencileriyle", "Okul Kantincisiyle", "Veli Konseyiyle"], c: 1 }
+            ],
+            m8: [
+                { q: "Mayıs ayında zenginleştirilen ve ilkokul öğrencilerine gezdirilen müzenin adı nedir?", a: ["Bolu Kent Müzesi", "Dörtdivan’ın Şahları Doğa Müzesi", "Ekoloji Müzesi", "Abant Tabiat Müzesi"], c: 1 },
+                { q: "Doğa Müzesi projesi okul bünyesinde ilk olarak hangi yılda hayata geçirilmiştir?", a: ["2020", "2023", "2025", "2026"], c: 1 },
+                { q: "Ekosistemdeki kusursuz mizan, ölçü ve dengeyi bozmamayı emreden Mayıs ayı ayetleri hangileridir?", a: ["Rahmân Suresi 7-8. Ayetler", "Kaf Suresi 7. Ayet", "En'âm 95. Ayet", "Nahl 69. Ayet"], c: 0 },
+                { q: "Müzedeki nadide canlıları inceleyen minik öğrencilere aşılanan temel fikir hangisidir?", a: ["Canlıların evrimleşmesi", "Doğadaki hiçbir canlının sebepsiz yaratılmadığı, her birinin mizanın parçası olduğu", "Müzecilik gelirleri", "Avcılık teknikleri"], c: 1 },
+                { q: "Doğa Müzesi hangi belirli eğitim haftası kapsamında aktif bir öğrenme ortamına dönüştürülmüştür?", a: ["Kod Haftası", "Müze Haftası", "Enerji Verimliliği Haftası", "Kuş Gözlem Haftası"], c: 1 }
+            ],
+            m9: [
+                { q: "Haziran ayında Çevre Haftası kapsamında okulumuz il düzeyinde hangi dereceyi elde etmiştir?", a: ["İl Üçüncülüğü", "İl İkinciliği", "İl Birinciliği (SAÇEP ve Yaşayan Okul Bahçeleri)", "Mansiyon Ödülü"], c: 2 },
+                { q: "16 Haziran tarihinde çevre ilkokulların katılımıyla düzenlenen büyük organizasyonun adı nedir?", a: ["TÜBİTAK Bilim Fuarı", "Bahar Şenliği", "Mezuniyet Balosu", "Kariyer Günü"], c: 1 },
+                { q: "Haziran ayında tanıtılan ve çevre bilincini oyunlaştıran yapay zekâ destekli ürün hangisidir?", a: ["Doğa ve Tefekkür Elçileri Mobil Uygulaması", "Masaüstü Strateji Oyunu", "Ekoloji Broşürü", "Akbaba Belgeseli"], c: 0 },
+                { q: "Bahar Şenliği organizasyonuna ilçedeki hangi kademeden öğrenciler misafir olarak katılmıştır?", a: ["Lise Son Sınıf", "Üniversite Öğrencileri", "İlkokul 3. ve 4. Sınıf Öğrencileri", "Kreş Çocukları"], c: 2 },
+                { q: "Haziran şenliklerinde mobil uygulama öğrencilere hangi ölçme sırasıyla uygulanmıştır?", a: ["Sadece Son Test", "Önce Ön Test Sonra Son Test", "Sadece Sözlü", "Test Uygulanmamıştır"], c: 1 }
+            ]
+        };
+
+        const timelineData = [
+            { id: "m1", key: "m1", name: "Eylül - Tohum İstasyonu", icon: "🌱", badge: "badge-1" },
+            { id: "m2", key: "m2", name: "Ekim - Kompost Alanı", icon: "🪱", badge: "badge-2" },
+            { id: "m3", key: "m3", name: "Kasım - Teleskop Gözlemevi", icon: "☀️", badge: null },
+            { id: "m4", key: "m4", name: "Aralık - Kuş Yuvası Atölyesi", icon: "🦅", badge: "badge-3" },
+            { id: "m5", key: "m5", name: "Ocak - Su Hasadı İstasyonu", icon: "🌧️", badge: "badge-4" },
+            { id: "m6", key: "m6", name: "Şubat - Kuş Gözlem Noktası", icon: "🔭", badge: null },
+            { id: "m7", key: "m7", name: "Mart - Bahçe Dikim Yatakları", icon: "🌸", badge: null },
+            { id: "m8", key: "m8", name: "Mayıs - Doğa Müzesi Odası", icon: "🏛️", badge: "badge-5" },
+            { id: "m9", key: "m9", name: "Haziran - Büyük Bahar Şenliği", icon: "🏆", badge: "badge-6" }
+        ];
+
+        const projectDataMonthsSim = {
+            m1: { desc: "Mengen Tohum Ambarı ziyaret edilerek ata tohumları incelenmiştir. Tohumların içindeki yaşam gizemi şenlikte sizlere aktarılmaktadır.", scripture: "En'âm Suresi 95. ayet: 'Tohumu ve çekirdeği çatlatan şüphesiz Allah’tır; O, ölüden diriyi çıkarır...'" },
+            m2: { desc: "Permakültür alanında organik meyve kabuklarının toprağa geri kazandırılması için solucan gübresi sistemleri kurulmuştur.", scripture: "Nahl Suresi 69. ayet: '...Onların karınlarından farklı renklerde şerbet çıkar ki onda insanlara şifa vardır. İşte bunda düşünen topluluk için açık delil vardır.'" },
+            m3: { desc: "Teleskop kullanılarak güneş gözlemi gerçekleştirilmiş, evrensel gök nizamı çocuklara uygulamalı olarak gösterilmiştir.", scripture: "Araf Suresi 54. ayet: '...Güneşi, ayı ve yıldızları emrine boyun eğmiş durumda yaratan Allah’tır... Âlemlerin rabbi olan Allah yüceler yücesidir.'" },
+            m4: { desc: "Dörtdivan Orman İşletme Müdürlüğünden temin edilen ahşap kuş yuvaları rengarenk boyanarak ağaçlara monte edilmiştir.", scripture: "Peygamber Efendimizin (s.a.v) Hadis-i Şerifi: 'Bir Müslümanın diktiği ağaçtan kuşların yedikleri şeyler, o Müslüman için birer sadakadır.' (Buhârî, Edeb 27)." },
+            m5: { desc: "Bitki köklerini korumak için malçlama yapılmış ve kurulan depolarla gökten düşen yağmur suları biriktirilmiştir.", scripture: "Lokman Suresi 10. ayet: '...Biz, gökten su indirip (bununla) yeryüzünde her türden faydalı bitkiler bitirdik.'" },
+            m6: { desc: "Yeniçağa Kuş Cenneti gözlem faaliyetleri standımızda dürbünlerle sulak alan yaşamı canlandırılmıştır.", scripture: "Mülk Suresi 19. ayet: 'Üstlerinde kanatlarını aça kapaya uçan kuşları hiç görmediler mi? Onları (havada) Rahmân’dan başkası tutmuyor...'" },
+            m7: { desc: "Yükseltilmiş ahşap sebze yataklarına tohum ve fidan dikimleri yapılmış, okul bahçemiz çiçeklerle donatılmıştır.", scripture: "Kaf Suresi 7. ayet: 'Yeryüzünü de düzledik, üzerine sarsılmaz dağlar yerleştirdik, orada her türden güzel bitkiler yetiştirdik'" },
+            m8: { desc: "DÖGM Erdem Projesi desteğiyle okulumuzda kurulan Doğa Müzesi, bölgeye özgü nadide canlı maketleriyle zenginleştirilmiştir.", scripture: "Rahmân Suresi 7-8. ayetler: 'Göğü O yükseltti, denge ve ölçüyü O koydu ki, dengeden sapmayasınız.'" },
+            m9: { desc: "SAÇEP ve Yaşayan Okul Bahçeleri il birincisi olan okulumuz, bu şenlik portalı vasıtasıyla çevre bilincini dijital olarak oyunlaştırmıştır.", scripture: "Türkiye Yüzyılı Maarif Modeli bütüncül eğitim ve çevre okuryazarlığı vizyonudur." }
+        };
+
+        // --- UYGULAMA DURUM DEĞİŞKENLERİ (STATE) ---
+        let points = 0;
+        let activeGlobalQuiz = null;
+        let globalQuizIndex = 0;
+        let globalQuizScore = 0;
+
+        let activeMonthQuizKey = null;
+        let monthQuizIndex = 0;
+        let monthQuizScore = 0;
+
+        // --- NAVİGASYON ---
+        function navigate(viewId, element) {
+            document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // --- MÜFREDAT VE AKORDEON YAPISI ---
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+            
+            timelineData.forEach((m) => {
+                const staticInfo = projectDataMonthsSim[m.key];
+
+                const card = document.createElement('div');
+                card.className = 'card month-card';
+                card.innerHTML = `
+                    <div class="month-header" onclick="toggleMonthDOM('${m.id}')">
+                        <span>${m.icon} ${m.name}</span>
+                        <span id="accordion-icon-${m.id}">➕</span>
+                    </div>
+                    <div class="month-details" id="details-${m.id}">
+                        <p style="font-size:1.05rem; line-height:1.5; color:#333; margin-bottom:10px;"><strong>İstasyonda Ne Var?</strong> ${staticInfo.desc}</p>
+                        <div class="scripture-box"><strong>Tefekkür Bağlantısı:</strong><br>${staticInfo.scripture}</div>
+                        
+                        <div id="month-quiz-area-${m.id}" style="margin-top:20px; padding-top:15px; border-top:1px dashed #ccc;">
+                            <button class="btn btn-outline" style="padding:10px 16px; font-size:1rem;" onclick="event.stopPropagation(); startMonthQuiz('${m.key}', '${m.id}')">✏️ İstasyon Testini Çöz (5 Soru)</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleMonthDOM(id) {
+            const details = document.getElementById(`details-${id}`);
+            const icon = document.getElementById(`accordion-icon-${id}`);
+            if(details.style.display === "block") {
+                details.style.display = "none";
+                icon.innerText = "➕";
+            } else {
+                details.style.display = "block";
+                icon.innerText = "➖";
+            }
+        }
+
+        // --- AY TESTLERİ MOTORU (5 SORU) ---
+        function startMonthQuiz(key, id) {
+            activeMonthQuizKey = key;
+            monthQuizIndex = 0;
+            monthQuizScore = 0;
+            renderMonthQuestion(id);
+        }
+
+        function renderMonthQuestion(id) {
+            const area = document.getElementById(`month-quiz-area-${id}`);
+            const questions = quizDatabase[activeMonthQuizKey];
+
+            if(monthQuizIndex < questions.length) {
+                const qData = questions[monthQuizIndex];
+                let optionsHTML = '';
+                qData.a.forEach((opt, idx) => {
+                    optionsHTML += `<button class="quiz-option" onclick="event.stopPropagation(); answerMonthQuestion(${idx}, '${id}')">${opt}</button>`;
+                });
+
+                area.innerHTML = `
+                    <div style="background:#fff; border:1px solid #ddd; padding:15px; border-radius:12px; margin-top:5px;" onclick="event.stopPropagation();">
+                        <span style="font-size:0.9rem; font-weight:bold; color:var(--accent-color);">Soru ${monthQuizIndex+1}/5</span>
+                        <p style="font-size:1.05rem; font-weight:bold; margin:8px 0; color:var(--text-color);">${qData.q}</p>
+                        ${optionsHTML}
+                    </div>
+                `;
+            } else {
+                let rewardPoints = monthQuizScore * 10;
+                addPoints(rewardPoints);
+                
+                const monthMeta = timelineData.find(t => t.key === activeMonthQuizKey);
+                if(monthMeta && monthMeta.badge && monthQuizScore >= 4) {
+                    unlockBadge(monthMeta.badge);
+                }
+
+                area.innerHTML = `
+                    <div style="background:#e8f5e9; padding:15px; border-radius:12px; text-align:center; margin-top:5px;" onclick="event.stopPropagation();">
+                        <p style="font-weight:bold; color:var(--primary-color); font-size:1.1rem;">İstasyon Testi Tamamlandı!</p>
+                        <p style="font-size:1rem; margin:5px 0;">Tebrikler! ${monthQuizScore}/5 Doğru -> +${rewardPoints} Puan</p>
+                        <button class="btn btn-outline" style="padding:8px 14px; font-size:0.9rem; margin-top:5px; width:auto;" onclick="event.stopPropagation(); startMonthQuiz('${activeMonthQuizKey}', '${id}')">Tekrar Çöz</button>
+                    </div>
+                `;
+            }
+        }
+
+        function answerMonthQuestion(selectedIndex, id) {
+            const questions = quizDatabase[activeMonthQuizKey];
+            if(selectedIndex === questions[monthQuizIndex].c) {
+                monthQuizScore++;
+            }
+            monthQuizIndex++;
+            renderMonthQuestion(id);
+        }
+
+        // --- GENEL PANEL TESTLERİ MOTORU (10 SORU ÖN/SON) ---
+        function startGlobalQuiz(type) {
+            activeGlobalQuiz = type;
+            globalQuizIndex = 0;
+            globalQuizScore = 0;
+            
+            document.getElementById('test-selector-buttons').style.display = 'none';
+            document.getElementById('global-quiz-area').style.display = 'block';
+            document.getElementById('global-quiz-result').style.display = 'none';
+            document.getElementById('quiz-title-label').innerText = type === 'pre' ? 'Şenlik Girişi Ön Bilgi Değerlendirmesi' : 'Şenlik Çıkışı Kazanım Değerlendirmesi';
+            
+            renderGlobalQuestion();
+        }
+
+        function renderGlobalQuestion() {
+            const questions = quizDatabase[activeGlobalQuiz];
+            if(globalQuizIndex < questions.length) {
+                const qData = questions[globalQuizIndex];
+                
+                document.getElementById('quiz-progress-text').innerText = `Soru: ${globalQuizIndex + 1}/${questions.length}`;
+                document.getElementById('quiz-progress-bar').style.width = `${((globalQuizIndex + 1) / questions.length) * 100}%`;
+                
+                document.getElementById('global-question-text').innerText = qData.q;
+                
+                const optionsArea = document.getElementById('global-options-area');
+                optionsArea.innerHTML = '';
+                qData.a.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option';
+                    btn.innerText = opt;
+                    btn.onclick = () => answerGlobalQuestion(idx);
+                    optionsArea.appendChild(btn);
+                });
+            } else {
+                finishGlobalQuiz();
+            }
+        }
+
+        function answerGlobalQuestion(idx) {
+            const questions = quizDatabase[activeGlobalQuiz];
+            if(idx === questions[globalQuizIndex].c) {
+                globalQuizScore++;
+            }
+            globalQuizIndex++;
+            renderGlobalQuestion();
+        }
+
+        function finishGlobalQuiz() {
+            document.getElementById('global-quiz-area').style.display = 'none';
+            const resultBox = document.getElementById('global-quiz-result');
+            resultBox.innerHTML = ''; 
+            resultBox.style.display = 'block';
+            
+            let percentage = (globalQuizScore / 10) * 100;
+            
+            const titleH3 = document.createElement('h3');
+            titleH3.style.color = "var(--primary-color)";
+            titleH3.style.fontSize = "1.4rem";
+            
+            const scoreP = document.createElement('p');
+            scoreP.style.fontSize = "1.5rem";
+            scoreP.style.fontWeight = "bold";
+            scoreP.style.margin = "12px 0";
+            scoreP.style.color = "var(--primary-color)";
+            scoreP.innerText = `Başarı Skorun: %${percentage}`;
+
+            const descP = document.createElement('p');
+            descP.style.fontSize = "1.05rem";
+            descP.style.lineHeight = "1.5";
+            
+            if(activeGlobalQuiz === 'pre') {
+                titleH3.innerText = "Harika! Ön Test Bitti 🎉";
+                descP.innerText = "Şenlik öncesi ilk doğa bilgilerin başarıyla kaydedildi! Şimdi bahçedeki heyecan dolu istasyonları gezebilir, abilerinin hazırladığı eğlenceli sunumları dinleyebilirsin. Şenlik sonunda Son Test panelini açmayı unutma!";
+                addPoints(50);
+                document.getElementById('btn-post-test').classList.remove('btn-outline'); 
+            } else {
+                titleH3.innerText = "Tebrikler! Son Test Bitti 🏆";
+                descP.innerText = "Muhteşem bir gelişim gösterdin! İstasyonlardan edindiğin bilgiler sayesinde doğadaki ölçüyü ve mizanı kavradın ve okulumuzun %87 olan kurumsal başarı hedefini yakaladın. Doğa Elçisi Beratın 'Beratım' sekmesinde açıldı!";
+                addPoints(150);
+                unlockBadge('badge-6');
+                document.getElementById('certificate-view').style.display = 'block';
+            }
+            
+            const resetBtn = document.createElement('button');
+            resetBtn.className = 'btn';
+            resetBtn.style.marginTop = '15px';
+            resetBtn.innerText = "Seçeneklere Geri Dön";
+            resetBtn.onclick = () => {
+                resultBox.style.display = 'none';
+                document.getElementById('test-selector-buttons').style.display = 'grid';
+            };
+            
+            resultBox.appendChild(titleH3);
+            resultBox.appendChild(scoreP);
+            resultBox.appendChild(descP);
+            resultBox.appendChild(resetBtn);
+        }
+
+        // --- AI TARAYICI SİMÜLASYONU ---
+        function runAISimulation() {
+            const selected = document.getElementById('ai-object').value;
+            const outputBox = document.getElementById('ai-output');
+            const outputText = document.getElementById('ai-output-text');
+            const outputScripture = document.getElementById('ai-output-scripture');
+
+            outputBox.style.display = 'block';
+            addPoints(25);
+
+            switch(selected) {
+                case 'tohum':
+                    outputText.innerText = "Ata Tohumu Tanımlandı: Toprağın altındaki saklı mucize aktif hale geliyor!";
+                    outputScripture.innerText = "En'âm Suresi 95. ayet: 'Tohumu ve çekirdeği çatlatan şüphesiz Allah’tır; O, ölüden diriyi çıkarır...'";
+                    unlockBadge('badge-1');
+                    break;
+                case 'kompost':
+                    outputText.innerText = "Doğal Organik Gübre Alanı: Atık meyvelerin toprağa can verme döngüsü doğrulandı.";
+                    outputScripture.innerText = "Nahl Suresi 69. ayet: '...İşte bunda düşünen bir topluluk için açık bir delil bulunmaktadır.'";
+                    unlockBadge('badge-2');
+                    break;
+                case 'yagmur':
+                    outputText.innerText = "Yağmur Hasat Deposu: Her bir damlanın tasarrufla korunduğu sistem onaylandı.";
+                    outputScripture.innerText = "Lokman Suresi 10. ayet: '...Biz, gökten su indirip (bununla) yeryüzünde her türden faydalı bitkiler bitirdik.'";
+                    unlockBadge('badge-4');
+                    break;
+                case 'akbaba':
+                    outputText.innerText = "Dörtdivan Akbaba Habitatı: Gökyüzünün ve yaban hayatın koruyucu kanatları incelendi.";
+                    outputScripture.innerText = "Mülk Suresi 19. ayet: 'Üstlerinde kanatlarını aça kapaya uçan kuşları hiç görmediler mi? Onları Rahmân’dan başkası tutmuyor.'";
+                    unlockBadge('badge-3');
+                    break;
+                case 'kus_cenneti':
+                    outputText.innerText = "Yeniçağa Göçmen Kuş Noktası: Mevsimlik yolculuk rotası başarıyla tarandı.";
+                    outputScripture.innerText = "Mülk Suresi 19. ayet: 'Şüphesiz O her şeyi hakkıyla görendir.'";
+                    unlockBadge('badge-3');
+                    break;
+                case 'muze':
+                    outputText.innerText = "Dörtdivan’ın Şahları Doğa Müzesi: Ekosistemdeki o kusursuz mizan ve ölçü algılandı.";
+                    outputScripture.innerText = "Rahmân Suresi 7-8. ayetler: 'Göğü O yükseltti, denge ve ölçüyü O koydu ki, dengeden sapmayasınız.'";
+                    unlockBadge('badge-5');
+                    break;
+            }
+        }
+
+        function addPoints(pts) {
+            points += pts;
+            document.getElementById('total-points-display').innerText = points;
+        }
+
+        function unlockBadge(badgeId) {
+            const badge = document.getElementById(badgeId);
+            if(badge) badge.classList.add('unlocked');
+        }
+
+        window.onload = () => {
+            renderTimeline();
+        };
+    </script>
+</body>
+</html>
